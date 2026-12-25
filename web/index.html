@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Voxline · Multilingual text to speech</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12M10 2v20m4-16v12m4-10v8m4-6v4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.9-9.9A7 7 0 0 1 18.5 10a4 4 0 0 1-.5 8Z"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 16 17 3a2.8 2.8 0 0 1 4 4L8 20l-6 2zM13 21h9"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11a7 7 0 0 1 7 7"/></symbol>
+  <symbol id="sample" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(12 12 12)"/><path d="M8 7h.2m3.8 5h.2m3.8 5h.2" stroke-width="3"/></symbol>
+  <symbol id="translate" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m4 0Q10 13 3 17M5 9q2 3 6 5m1 8 5-13 5 13m-8-4h6"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4c0-1 1-1 2-.6l12 7.7q1 .9 0 1.8L8 20.6c-1 .5-2 .4-2-.6z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+  
+</svg>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path stroke-linecap="round" stroke-width="4.5" d="M3 16v5m7.5-12v18M18 4v28m7.5-20v12M33 16v4"/></svg>Voxline</div>
+    <div class="mode" role="group" aria-label="Speech provider">
+      <button id="cloudMode" aria-pressed="false"><svg><use href="#cloud"/></svg>Amazon Polly</button>
+      <button id="deviceMode" aria-pressed="true"><svg><use href="#monitor"/></svg>Browser</button>
+    </div>
+    <button id="help" class="plain"><svg><use href="#book"/></svg>Setup guide</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-label="Studio">
+    <div>
+      <h1>Text to speech<span>.</span></h1>
+      <p>Choose a language and hear your text read aloud.</p>
+    </div>
+    <svg id="ribbon" viewBox="0 0 500 132" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="warm"><stop stop-color="#fbb250"/><stop offset=".45" stop-color="#ff6926"/><stop offset="1" stop-color="#e5391c"/></linearGradient></defs>
+      <g id="strands" stroke="url(#warm)" fill="none"></g>
+    </svg>
+  </section>
+
+  <section class="studio" aria-label="Create speech">
+    <div class="script">
+      <div class="row">
+        <h2><svg><use href="#pen"/></svg><label for="text">Your text</label></h2>
+        <div class="actions">
+          <button id="undoBtn" class="plain icon" hidden title="Undo replacement" aria-label="Undo replacement"><svg><use href="#undo"/></svg></button>
+          <button id="import" class="plain"><svg><use href="#up"/></svg>Import .txt</button>
+          <input id="file" type="file" accept=".txt,text/plain" hidden>
+          <button id="clear" class="plain icon" title="Clear text" aria-label="Clear text"><svg><use href="#bin"/></svg></button>
+        </div>
+      </div>
+      <textarea id="text" placeholder="Type or paste the text you want to hear…" dir="auto" aria-describedby="count" spellcheck="true"></textarea>
+      <div class="row scriptFoot">
+        <div class="actions">
+          <button id="sampleBtn" class="chip"><svg><use href="#sample"/></svg>Try a sample</button>
+          <button id="translateBtn" class="chip"><svg><use href="#translate"/></svg>Translate</button>
+        </div>
+        <span id="count"></span>
+      </div>
+    </div>
+
+    <div class="settings">
+      <h2><svg><use href="#settings"/></svg>Voice settings</h2>
+      <div class="field">
+        <label for="language">Language</label>
+        <div class="pick"><svg><use href="#globe"/></svg><select id="language"></select><svg><use href="#chevron"/></svg></div>
+      </div>
+      <div class="field">
+        <label for="voice">Voice</label>
+        <div class="pick"><svg><use href="#user"/></svg><select id="voice"></select><svg><use href="#chevron"/></svg></div>
+      </div>
+      <div id="engineField" class="field" hidden>
+        <span id="engineTitle">Engine</span>
+        <div class="engines" role="group" aria-labelledby="engineTitle">
+          <button id="standard" aria-pressed="true">Standard</button>
+          <button id="neural" aria-pressed="false">Neural</button>
+        </div>
+      </div>
+      <div class="field speed">
+        <div class="row"><label for="rate">Speaking speed</label><output for="rate" id="rateLabel">1.00×</output></div>
+        <input type="range" id="rate" min="75" max="150" value="100" step="5">
+      </div>
+      <div id="deviceNote" class="note"><svg><use href="#info"/></svg><span id="deviceMessage">Browser voices are for playback. Use Amazon Polly for MP3 downloads.</span></div>
+      <button class="primary" id="generate"><svg><use id="generateIcon" href="#play"/></svg><span id="generateLabel">Play speech</span></button>
+    </div>
+  </section>
+  <div class="message" id="notice" role="status" hidden></div>
+
+  <section class="player" id="player" aria-label="Last generated MP3" hidden>
+    <audio id="audio" preload="metadata"></audio>
+    <button id="playBtn" aria-label="Play MP3"><svg><use href="#play" id="playerIcon"/></svg></button>
+    <div class="track"><strong id="trackName"></strong><span id="trackMeta"></span></div>
+    <div class="timeline">
+      <span id="elapsed">0:00</span>
+      <input type="range" id="seek" aria-label="Seek in MP3" min="0" max="100" step="0.1" value="0">
+      <span id="duration">0:00</span>
+    </div>
+    <a id="download" class="chip"><svg><use href="#down"/></svg>Download MP3</a>
+  </section>
+  <footer>
+    <span id="provider" aria-live="polite"></span>
+    <span id="privacy"></span>
+  </footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <button class="close plain icon" aria-label="Close"><svg><use href="#x"/></svg></button>
+  <h2 id="guideTitle">Set up Amazon Polly</h2>
+  <p id="connection"></p>
+  <ol>
+    <li>Extract the Voxline project and open its folder in VS Code. Install Python 3.11 or newer and AWS CLI v2.32 or newer.</li>
+    <li>Use a non-root AWS identity with the included Polly policy. For console login, you also need <b>SignInLocalDevelopmentAccess</b>. The separate Translate policy is optional.</li>
+    <li>In PowerShell, run these commands. Choose <b>ap-south-1</b> for Mumbai when prompted, or use your own region.
+      <pre>aws login --profile voxline
+$env:AWS_PROFILE = "voxline"
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py</pre>
+    </li>
+    <li>Open <b>http://127.0.0.1:8000</b>. Use Amazon Polly to generate a downloadable MP3. See the README for SSO and other operating systems.</li>
+  </ol>
+  <p>Browser mode uses the speech service provided by your browser or operating system. Some voices require the internet. Use a voice that matches the language of your text.</p>
+  <p>Polly and Translate send your text to AWS and may incur charges. Never paste AWS keys into the app.</p>
+  <button id="retry" class="primary">Check AWS connection</button>
+</dialog>
+<dialog id="samples" aria-labelledby="samplesTitle">
+  <button class="close plain icon" aria-label="Close"><svg><use href="#x"/></svg></button>
+  <h2 id="samplesTitle">Try a sample</h2>
+  <p>Choose a short script to test a voice. You can undo the change.</p>
+  <div id="sampleList"></div>
+</dialog>
+<dialog id="translation" aria-labelledby="translationTitle">
+  <button class="close plain icon" aria-label="Close"><svg><use href="#x"/></svg></button>
+  <h2 id="translationTitle">Translate text</h2>
+  <p>Amazon Translate will receive this text. Translation is billed separately and requires the optional IAM permission.</p>
+  <div class="field"><label for="source">Written in</label><select id="source"></select></div>
+  <div class="field"><label for="target">Translate and speak in</label><select id="target"></select></div>
+  <p id="translated" dir="auto" hidden></p>
+  <p id="translationError" role="alert" hidden></p>
+  <button class="primary" id="translateAction">Translate with AWS</button>
+</dialog>
+</body>
+</html>

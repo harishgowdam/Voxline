@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+.aws/
+*.mp3
+*.log
+.DS_Store
